@@ -6,8 +6,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 public class StudentService {
-    private static final String OBJECT_FILE = "students.bin";
-    private static final String DAT_EXPORT_FILE = "students.dat";
+    private static final String DAT_FILE = "students.dat";
 
     private final List<Student> students = new ArrayList<>();
     private final Set<String> uniqueIds = new HashSet<>();
@@ -56,14 +55,14 @@ public class StudentService {
     }
 
     public void saveStudentsObject() throws IOException {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(OBJECT_FILE))) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(DAT_FILE))) {
             oos.writeObject(new ArrayList<>(students));
         }
     }
 
     @SuppressWarnings("unchecked")
     public int loadStudentsObject() throws IOException, ClassNotFoundException {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(OBJECT_FILE))) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(DAT_FILE))) {
             List<Student> loaded = (List<Student>) ois.readObject();
             students.clear();
             uniqueIds.clear();
@@ -75,24 +74,11 @@ public class StudentService {
         }
     }
 
-    public void exportDatWithPrintWriter() throws IOException {
-        try (PrintWriter pw = new PrintWriter(new FileWriter(DAT_EXPORT_FILE))) {
-            for (Student s : students) {
-                pw.println(s);
-                pw.println("----------------------------------------");
-            }
-        }
-    }
-
     public List<Student> getAllStudents() {
         return Collections.unmodifiableList(students);
     }
 
-    public String getObjectFileName() {
-        return OBJECT_FILE;
-    }
-
-    public String getDatExportFileName() {
-        return DAT_EXPORT_FILE;
+    public String getDatFileName() {
+        return DAT_FILE;
     }
 }

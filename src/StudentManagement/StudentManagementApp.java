@@ -22,8 +22,8 @@ public class StudentManagementApp {
             System.out.println("2. Search Student (Case-insensitive)");
             System.out.println("3. Delete Student");
             System.out.println("4. Calculate Results (Async via CompletableFuture)");
-            System.out.println("5. Save Objects (ObjectOutputStream) & Export .dat (PrintWriter)");
-            System.out.println("6. Load Objects (ObjectInputStream)");
+            System.out.println("5. Save Objects to .dat (ObjectOutputStream)");
+            System.out.println("6. Load Objects from .dat (ObjectInputStream)");
             System.out.println("7. View All Students");
             System.out.println("0. Exit");
             System.out.print("Choose an option: ");
@@ -34,7 +34,7 @@ public class StudentManagementApp {
                 case "2" -> handleSearchStudent();
                 case "3" -> handleDeleteStudent();
                 case "4" -> handleCalculateResultsAsync();
-                case "5" -> handleSaveAndExport();
+                case "5" -> handleSaveDat();
                 case "6" -> handleLoadObjects();
                 case "7" -> handleViewAllStudents();
                 case "0" -> running = false;
@@ -104,28 +104,21 @@ public class StudentManagementApp {
         results.forEach(System.out::println);
     }
 
-    private void handleSaveAndExport() {
+    private void handleSaveDat() {
         try {
             service.saveStudentsObject();
-            System.out.println("Saved serialized records to " + service.getObjectFileName());
+            System.out.println("Saved serialized records to " + service.getDatFileName());
         } catch (IOException e) {
-            System.out.println("Failed to save object file: " + e.getMessage());
-        }
-
-        try {
-            service.exportDatWithPrintWriter();
-            System.out.println("Exported formatted records to " + service.getDatExportFileName());
-        } catch (IOException e) {
-            System.out.println("Failed to export .dat file: " + e.getMessage());
+            System.out.println("Failed to save .dat file: " + e.getMessage());
         }
     }
 
     private void handleLoadObjects() {
         try {
             int count = service.loadStudentsObject();
-            System.out.println("Loaded " + count + " students from " + service.getObjectFileName());
+            System.out.println("Loaded " + count + " students from " + service.getDatFileName());
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Failed to load object file: " + e.getMessage());
+            System.out.println("Failed to load .dat file: " + e.getMessage());
         }
     }
 
